@@ -30,6 +30,7 @@ class Manga(models.Model):
         ('completed', 'Concluído'),
         ('hiatus', 'Pausado'),
     )
+    slug = models.SlugField(max_length=255, unique=True, blank=True)
     title = models.CharField(max_length=255)
     alternative_titles = models.CharField(max_length=255, blank=True)
     author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name='mangas_authored')

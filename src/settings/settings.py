@@ -119,12 +119,9 @@ REST_FRAMEWORK = {
 # _________CORS________
 
 CORS_ALLOWED_ORIGINS = [
-    "https://example.com",
-    "https://sub.example.com",
-    "http://localhost:8080",
-    "http://127.0.0.1:9000",
+    "http://localhost:3000", # Endereço do seu front-end Next.js
+    "http://127.0.0.1:3000",
 ]
-
 
 # A URL base que servirá os arquivos de mídia.
 # No navegador, suas imagens aparecerão em endereços como: http://127.0.0.1:8000/media/manga_covers/capa.jpg

@@ -70,13 +70,19 @@ class MangaSerializer(serializers.ModelSerializer):
         return obj.favorited_by.count()
 
 
-# Serializer para a listagem principal, com menos detalhes para ser mais leve
+class MangaListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Manga
+        fields = ['id', 'title', 'slug', 'cover_image'] 
+
+
+
 class MangaListSerializer(MangaSerializer):
     class Meta:
         model = Manga
         fields = [
             'id', 'title', 'cover_image', 'author', 'artist',
-            'status', 'favorited_count'
+            'status', 'favorited_count', 'slug'
         ]
 
 
